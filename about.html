@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نبذة عن الإسكندرية</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #0077be;
+            --secondary: #00a8e8;
+            --light-blue: #7dd3fc;
+            --white: #ffffff;
+            --light: #f0f9ff;
+            --dark: #1e3a5f;
+            --gold: #fbbf24;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: var(--light);
+            color: var(--dark);
+            overflow-x: hidden;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Navigation Bar */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+            z-index: 1000;
+        }
+
+        nav .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        nav .logo {
+            font-size: 1.5rem;
+            font-weight: 900;
+            color: var(--white);
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+        }
+
+        nav a:hover, nav a.active {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+
+        /* Page Header */
+        .page-header {
+            margin-top: 80px;
+            padding: 5rem 2rem 3rem;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: var(--white);
+            text-align: center;
+        }
+
+        .page-header h1 {
+            font-size: 3.5rem;
+            font-weight: 900;
+            margin-bottom: 1rem;
+            animation: fadeInUp 0.8s ease;
+        }
+
+        .page-header p {
+            font-size: 1.3rem;
+            max-width: 800px;
+            margin: 0 auto;
+            animation: fadeInUp 0.8s ease 0.2s both;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Main Content */
+        .content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 5rem 2rem;
+        }
+
+        .about-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            margin-bottom: 5rem;
+        }
+
+        .about-text {
+            animation: slideInRight 1s ease;
+        }
+
+        .about-text h2 {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            position: relative;
+        }
+
+        .about-text h2::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: var(--gold);
+            margin-top: 0.5rem;
+        }
+
+        .about-text p {
+            font-size: 1.3rem;
+            line-height: 2;
+            margin-bottom: 1.5rem;
+            color: #555;
+        }
+
+        .about-image {
+            width: 100%;
+            height: 450px;
+            background: linear-gradient(135deg, var(--light-blue), var(--secondary));
+            border-radius: 20px;
+            box-shadow: 0 15px 50px rgba(0, 119, 190, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            color: var(--white);
+            animation: slideInLeft 1s ease;
+            transition: transform 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .about-image::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent 30%, rgba(255, 255, 255, 0.2) 50%, transparent 70%);
+            animation: shimmer 4s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { transform: translateX(-100%) translateY(-100%); }
+            100% { transform: translateX(100%) translateY(100%); }
+        }
+
+        .about-image:hover {
+            transform: scale(1.05);
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        /* Timeline */
+        .timeline {
+            margin: 5rem 0;
+        }
+
+        .timeline h2 {
+            font-size: 2.5rem;
+            color: var(--primary);
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .timeline-item {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 3rem;
+            padding: 2rem;
+            background: var(--white);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .timeline-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(0, 119, 190, 0.2);
+        }
+
+        .timeline-content h3 {
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .timeline-content p {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            color: #666;
+        }
+
+        /* Stats Section */
+        .stats {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            padding: 4rem 2rem;
+            border-radius: 20px;
+            margin: 5rem 0;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 3rem;
+            text-align: center;
+        }
+
+        .stat-item {
+            color: var(--white);
+        }
+
+        .stat-item .number {
+            font-size: 3.5rem;
+            font-weight: 900;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .stat-item .label {
+            font-size: 1.2rem;
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, var(--dark), var(--primary));
+            color: var(--white);
+            text-align: center;
+            padding: 3rem 2rem;
+            margin-top: 5rem;
+        }
+
+        footer p {
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Back to Top Button */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: var(--white);
+            border: none;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            z-index: 999;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .back-to-top.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .back-to-top:hover {
+            transform: translateY(-5px);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .page-header h1 {
+                font-size: 2.5rem;
+            }
+
+            .about-section {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .timeline-item {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="container">
+            <div class="logo">🌊 الإسكندرية</div>
+            <ul>
+                <li><a href="index.html">الرئيسية</a></li>
+                <li><a href="about.html" class="active">نبذة</a></li>
+                <li><a href="historical.html">تاريخية</a></li>
+                <li><a href="religious.html">دينية</a></li>
+                <li><a href="cultural.html">ثقافية</a></li>
+                <li><a href="entertainment.html">ترفيه</a></li>
+                <li><a href="food.html">مطاعم</a></li>
+                <li><a href="gallery.html">معرض</a></li>
+                <li><a href="contact.html">تواصل</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <div class="page-header">
+        <h1>🏙️ نبذة عن الإسكندرية</h1>
+        <p>عروس البحر الأبيض المتوسط - مدينة التاريخ والحضارة</p>
+    </div>
+
+    <!-- Main Content -->
+    <div class="content">
+        <!-- About Section -->
+        <div class="about-section">
+            <div class="about-text">
+                <h2>تاريخ عريق وحضارة خالدة</h2>
+                <p>تأسست الإسكندرية على يد الإسكندر الأكبر عام 331 قبل الميلاد، وكانت عاصمة لمصر في العهدين البطلمي والروماني.</p>
+                <p>تجمع المدينة بين التراث التاريخي العريق والروح الحديثة، وهي من أهم الموانئ على البحر المتوسط.</p>
+                <p>عُرفت الإسكندرية بمكتبتها العظيمة ومنارتها الشهيرة التي كانت إحدى عجائب الدنيا السبع القديمة.</p>
+            </div>
+            <div class="about-image">
+                <img src="images/alexandria-panorama.jpg" alt="بانوراما الإسكندرية" style="display:none;" placeholder>
+                صورة بانورامية للمدينة
+            </div>
+        </div>
+
+        <!-- Stats Section -->
+        <div class="stats">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <span class="number">331</span>
+                    <span class="label">قبل الميلاد - سنة التأسيس</span>
+                </div>
+                <div class="stat-item">
+                    <span class="number">5+</span>
+                    <span class="label">مليون نسمة</span>
+                </div>
+                <div class="stat-item">
+                    <span class="number">2300+</span>
+                    <span class="label">عام من التاريخ</span>
+                </div>
+                <div class="stat-item">
+                    <span class="number">20+</span>
+                    <span class="label">كم من الشواطئ</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Timeline Section -->
+        <div class="timeline">
+            <h2>📜 رحلة عبر الزمن</h2>
+            
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <h3>العصر البطلمي</h3>
+                    <p>كانت الإسكندرية عاصمة مصر ومركزاً للعلم والثقافة. شُيدت فيها مكتبة الإسكندرية القديمة ومنارة فاروس الشهيرة.</p>
+                </div>
+                <div class="about-image" style="height: 250px;">
+                    العصر البطلمي
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="about-image" style="height: 250px;">
+                    العصر الروماني
+                </div>
+                <div class="timeline-content">
+                    <h3>العصر الروماني</h3>
+                    <p>ظلت الإسكندرية مركزاً حضارياً هاماً، وشهدت بناء العديد من المعالم التي لا تزال قائمة حتى اليوم.</p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <h3>العصر الإسلامي</h3>
+                    <p>دخلت الإسكندرية في العصر الإسلامي واستمرت كميناء تجاري هام وحلقة وصل بين الشرق والغرب.</p>
+                </div>
+                <div class="about-image" style="height: 250px;">
+                    العصر الإسلامي
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="about-image" style="height: 250px;">
+                    العصر الحديث
+                </div>
+                <div class="timeline-content">
+                    <h3>العصر الحديث</h3>
+                    <p>شهدت الإسكندرية نهضة كبيرة في العصر الحديث، وأصبحت مركزاً سياحياً وصناعياً هاماً يجمع بين الأصالة والمعاصرة.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modern Alexandria -->
+        <div class="about-section">
+            <div class="about-image">
+                <img src="images/modern-alex.jpg" alt="الإسكندرية الحديثة" style="display:none;" placeholder>
+                الإسكندرية الحديثة
+            </div>
+            <div class="about-text">
+                <h2>الإسكندرية اليوم</h2>
+                <p>تُعد الإسكندرية اليوم ثاني أكبر مدينة في مصر وأهم ميناء على البحر المتوسط.</p>
+                <p>تشتهر المدينة بكورنيشها الساحر الممتد لأكثر من 20 كيلومتراً، وبمعالمها التاريخية والثقافية الفريدة.</p>
+                <p>يزورها ملايين السياح سنوياً للاستمتاع بجمالها وتاريخها العريق ومناخها المعتدل طوال العام.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>🌊 مدينة الإسكندرية - عروس البحر الأبيض المتوسط</p>
+        <p>© 2025 جميع الحقوق محفوظة</p>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button class="back-to-top" id="backToTop">↑</button>
+
+    <script>
+        // Back to top button
+        const backToTop = document.getElementById('backToTop');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 300) {
+                backToTop.classList.add('show');
+            } else {
+                backToTop.classList.remove('show');
+            }
+        });
+
+        backToTop.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+    </script>
+</body>
+</html>
